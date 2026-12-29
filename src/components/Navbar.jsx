@@ -12,7 +12,7 @@ const items = [
 ];
 
 export default function Navbar() {
-  const { settings, update } = usePortfolio();
+  const { theme, toggleTheme } = usePortfolio();
   const [active, setActive] = useState('home');
   const [expanded, setExpanded] = useState(false);
   const location = useLocation();
@@ -40,8 +40,6 @@ export default function Navbar() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const toggleTheme = () => update('settings', { ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' });
-
   return (
     <header className={`site-nav ${expanded ? 'is-expanded' : ''}`}>
       <Link className="nav-mark" to="/" aria-label="Melvin Raja home">MR<span>.</span></Link>
@@ -57,8 +55,8 @@ export default function Navbar() {
         <Link className={`nav-link ${location.pathname === '/projects' ? 'active' : ''}`} to="/projects" onClick={() => setExpanded(false)}>All work</Link>
       </nav>
       <div className="nav-actions">
-        <button className="nav-icon-button" onClick={toggleTheme} aria-label={`Switch to ${settings.theme === 'dark' ? 'light' : 'dark'} theme`}>
-          {settings.theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        <button className="nav-icon-button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+          {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
         </button>
       </div>
     </header>
